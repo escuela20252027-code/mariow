@@ -1,0 +1,364 @@
+:root {
+      --mario-red: #E52521;
+      --mario-blue: #049CD8;
+      --mario-yellow: #FBD000;
+      --mario-green: #43B047;
+      --yoshi-green: #7CB342;
+      --dark: #000000;
+      --card-bg: #ffffff;
+      --shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #049CD8 0%, #1a1a2e 50%, #E52521 100%);
+      background-attachment: fixed;
+      color: #000000;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Pixel clouds decoration */
+    .clouds {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50px;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .cloud1 { width: 120px; height: 40px; top: 10%; left: 5%; animation-delay: 0s; }
+    .cloud1::before { width: 50px; height: 50px; top: -25px; left: 15px; }
+    .cloud1::after { width: 40px; height: 40px; top: -15px; left: 50px; }
+
+    .cloud2 { width: 180px; height: 50px; top: 25%; right: 10%; animation-delay: -5s; }
+    .cloud2::before { width: 70px; height: 70px; top: -35px; left: 20px; }
+    .cloud2::after { width: 50px; height: 50px; top: -20px; left: 80px; }
+
+    .cloud3 { width: 100px; height: 35px; top: 60%; left: 15%; animation-delay: -10s; }
+    .cloud3::before { width: 45px; height: 45px; top: -20px; left: 10px; }
+    .cloud3::after { width: 35px; height: 35px; top: -12px; left: 45px; }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(0) translateY(0); }
+      50% { transform: translateX(30px) translateY(-15px); }
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 50px 20px 40px;
+      color: white;
+    }
+
+    .logo-title {
+      font-family: 'Press Start 2P', cursive;
+      font-size: clamp(1.4rem, 4vw, 2.4rem);
+      text-shadow: 
+        4px 4px 0 #E52521,
+        8px 8px 0 rgba(0,0,0,0.3);
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+      line-height: 1.4;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      font-weight: 600;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto 25px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--mario-yellow);
+      color: #1a1a2e;
+      font-weight: 800;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 15px rgba(251, 208, 0, 0.4);
+    }
+
+    /* Cards grid */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      margin: 30px 0 50px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+    }
+
+    .card:nth-child(1)::before { background: var(--mario-red); }
+    .card:nth-child(2)::before { background: var(--mario-blue); }
+    .card:nth-child(3)::before { background: var(--mario-green); }
+    .card:nth-child(4)::before { background: var(--mario-yellow); }
+    .card:nth-child(5)::before { background: #9C27B0; }
+    .card:nth-child(6)::before { background: #FF6F00; }
+    .card:nth-child(7)::before { background: #00BCD4; }
+    .card:nth-child(8)::before { background: #E91E63; }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #000000;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .card .value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    .card .source {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: #000000;
+    }
+
+    .card .source a {
+      color: var(--mario-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .card .source a:hover {
+      text-decoration: underline;
+    }
+
+    /* Section */
+    section {
+      background: white;
+      border-radius: 24px;
+      padding: 40px 35px;
+      margin-bottom: 35px;
+      box-shadow: var(--shadow);
+    }
+
+    section h2 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 1.1rem;
+      color: var(--dark);
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    section h2 span {
+      font-size: 1.5rem;
+    }
+
+    /* Table */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 2px solid #eee;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    thead {
+      background: linear-gradient(90deg, var(--mario-red), var(--mario-blue));
+      color: white;
+    }
+
+    th {
+      padding: 16px 18px;
+      text-align: left;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    tbody tr:hover {
+      background: #f8f9ff;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .region {
+      font-weight: 700;
+      color: var(--mario-red);
+    }
+
+    /* Chart */
+    .chart-container {
+      position: relative;
+      height: 380px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Info box */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .info-item {
+      background: #f8f9ff;
+      border-radius: 16px;
+      padding: 22px;
+      border-left: 5px solid var(--mario-green);
+    }
+
+    .info-item h4 {
+      font-size: 1.05rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .info-item p {
+      color: #000000;
+      font-size: 0.95rem;
+    }
+
+    /* Sources */
+    .sources {
+      background: #1a1a2e;
+      color: #ccc;
+      border-radius: 24px;
+      padding: 35px;
+    }
+
+    .sources h2 {
+      color: white;
+    }
+
+    .sources ol {
+      padding-left: 22px;
+    }
+
+    .sources li {
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .sources a {
+      color: #7dd3fc;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .sources a:hover {
+      text-decoration: underline;
+      color: #bae6fd;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px 50px;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--mario-yellow);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      section {
+        padding: 28px 20px;
+      }
+      .card .value {
+        font-size: 1.4rem;
+      }
+      th, td {
+        padding: 12px 10px;
+        font-size: 0.85rem;
+      }
+    }
+
+
+/* Estilos trasladados desde atributos style del HTML */
+.inline-style-1 { margin-bottom: 30px; }
+.inline-style-2 { margin-bottom: 16px; color: #000000; font-size: 1.05rem; }
+.inline-style-3 { margin-bottom: 16px; color: #000000; font-size: 1.05rem; }
+.inline-style-4 { color: #000000; font-size: 1.05rem; }
+.inline-style-5 { margin-bottom: 20px; color: #000000; }
+.inline-style-6 { margin-top:16px; font-size:0.85rem; color:#000000; }
+.inline-style-7 { margin-bottom:18px; color:#000000; }
+.inline-style-8 { margin-bottom:25px; color:#000000; }
+.inline-style-9 { margin-top:18px; font-size:0.85rem; color:#000000; text-align:center; }
+.inline-style-10 { margin-bottom: 22px; color: #000000; }
+.inline-style-11 { margin-top:8px; }
